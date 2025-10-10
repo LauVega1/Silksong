@@ -1,3 +1,4 @@
+Podrias modificar mi readm.me con los cambios?
 # Silksong: Sistema de Combate con Patrones de Diseño
 
 ## 🎮 Descripción del Proyecto
@@ -78,6 +79,7 @@ src/
 - **Decoradores concretos**:
   - `BrazaleteConPuas`: Duplica el daño infligido y recibido
   - `DadosMagnetita`: 1/7 probabilidad de esquivar ataques
+  - `Tobilleras de velocidad`: Aumenta la velocidad de movimiento
 
 **Beneficio:** Hornet puede componer múltiples habilidades sin explosionar la jerarquía de clases.
 

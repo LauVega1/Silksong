@@ -1,10 +1,10 @@
 package app;
 
+import decorator.*;
 import entidades.Enemigo;
 import entidades.Hornet;
-import parte1.*;
-import parte2.*;
-import parte3.*;
+import factoryMethod.*;
+import strategy.*;
 
 public class App {
 	public static void main(String[] args) {

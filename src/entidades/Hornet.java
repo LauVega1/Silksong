@@ -1,11 +1,12 @@
 package entidades;
 
-import parte1.EstrategiaAtaque;
+import strategy.EstrategiaAtaque;
 
 public class Hornet implements Entidad {
 	private double vidaActual;
 	private double vidaMaxima;
 	private double danoBase;
+	private double velocidadDeMovimiento;
 	private String nombre;
 	private String estado;
 	private EstrategiaAtaque ataque;
@@ -13,6 +14,7 @@ public class Hornet implements Entidad {
 	public Hornet(String nombre, double vida, double danoBase) {
 		this.vidaActual = this.vidaMaxima = vida;
 		this.danoBase = danoBase;
+		this.velocidadDeMovimiento = 1;
 		this.nombre = nombre;
 		this.estado = "Normal";
 	}
@@ -39,6 +41,21 @@ public class Hornet implements Entidad {
 
 		double danoARealizar = ataque.calcularAtaque(danoBase);
 		ataque.realizarDano(danoARealizar, enemigo, this);
+		ataque.efectoDeEstadoAtaque(enemigo, this);
+	}
+
+	public void atacarConMultiplicador(Enemigo enemigo, double multiplicador) {
+		if (ataque == null) {
+			throw new IllegalStateException("Hornet no tiene estrategia de ataque equipada");
+		}
+
+		double danoARealizar = ataque.calcularAtaque(danoBase) * multiplicador;
+		ataque.realizarDano(danoARealizar, enemigo, this);
+		ataque.efectoDeEstadoAtaque(enemigo, this);
+	}
+
+	public void modificarVelocidadDeMovimiento(double velocidadDeMovimiento) {
+		this.velocidadDeMovimiento = velocidadDeMovimiento;
 	}
 
 	@Override
@@ -46,6 +63,7 @@ public class Hornet implements Entidad {
 		vidaActual -= danoARealizar;
 	}
 
+	@Override
 	public void recuperarVida(double vidaRecuperada) {
 		if (this.vidaActual + vidaRecuperada <= vidaMaxima)
 			this.vidaActual += vidaRecuperada;
@@ -59,13 +77,20 @@ public class Hornet implements Entidad {
 		switch (tipo) {
 		case ATURDIDO:
 			estado = "Aturdido";
-			break;
+		case ENVENENADO:
+			estado = "Envenenado";
 		case SANGRANDO:
 			estado = "Sangrando";
-			break;
+		case ARDIENDO:
+			estado = "Ardiendo";
 		default:
 			estado = "Normal";
+			break;
 		}
+	}
+
+	public String getEstado() {
+		return estado;
 	}
 
 	public String getNombre() {
@@ -91,6 +116,11 @@ public class Hornet implements Entidad {
 	@Override
 	public void atacar(Hornet hornet) {
 		return;
+	}
+
+	@Override
+	public double getVida() {
+		return vidaActual;
 	}
 
 }

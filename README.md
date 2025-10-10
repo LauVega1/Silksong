@@ -1,4 +1,3 @@
-Podrias modificar mi readm.me con los cambios?
 # Silksong: Sistema de Combate con Patrones de Diseño
 
 ## 🎮 Descripción del Proyecto

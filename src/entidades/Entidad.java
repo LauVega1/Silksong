@@ -1,6 +1,6 @@
 package entidades;
 
-import parte1.EstrategiaAtaque;
+import strategy.EstrategiaAtaque;
 
 public interface Entidad {
 	public void atacar(Enemigo enemigo);
@@ -12,4 +12,8 @@ public interface Entidad {
 	public void recibirDano(double danoARealizar);
 
 	public void equiparAtaque(EstrategiaAtaque ataque);
+	
+	public double getVida();
+	
+	public void recuperarVida(double vidaRecuperada);
 }

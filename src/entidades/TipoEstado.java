@@ -1,5 +1,5 @@
 package entidades;
 
 public enum TipoEstado {
-	ENVENENADO, ATURDIDO, SANGRANDO, ARDIENDO;
+	ENVENENADO, ATURDIDO, SANGRANDO, ARDIENDO, NORMAL;
 }

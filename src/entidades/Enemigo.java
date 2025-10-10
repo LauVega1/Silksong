@@ -1,13 +1,13 @@
 package entidades;
 
-import parte1.EstrategiaAtaque;
+import strategy.EstrategiaAtaque;
 
 public class Enemigo implements Entidad {
 	double vidaMaxima;
 	double vidaActual;
 	double danoBase;
 	String nombre;
-	String estado;
+	TipoEstado estado;
 	EstrategiaAtaque ataque;
 
 	public Enemigo(String nombre, double vida, double danoBase, EstrategiaAtaque ataque) {
@@ -31,16 +31,21 @@ public class Enemigo implements Entidad {
 	public void cambiarEstado(TipoEstado tipo) {
 		switch (tipo) {
 		case ATURDIDO:
-			estado = "Aturdido";
+			estado = tipo;
 		case ENVENENADO:
-			estado = "Envenenado";
+			estado = tipo;
 		case SANGRANDO:
-			estado = "Sangrando";
+			estado = tipo;
 		case ARDIENDO:
-			estado = "Ardiendo";
+			estado = tipo;
 		default:
-			estado = "Normal";
+			estado = tipo;
+			break;
 		}
+	}
+
+	public TipoEstado getEstado() {
+		return estado;
 	}
 
 	@Override
@@ -50,7 +55,8 @@ public class Enemigo implements Entidad {
 		}
 
 		double danoARealizar = ataque.calcularAtaque(danoBase);
-		ataque.realizarDano(danoARealizar, this, hornet);
+		ataque.realizarDano(danoARealizar, hornet, this);
+		ataque.efectoDeEstadoAtaque(hornet, this);
 	}
 
 	@Override
@@ -81,6 +87,15 @@ public class Enemigo implements Entidad {
 	@Override
 	public void equiparAtaque(EstrategiaAtaque ataque) {
 		this.ataque = ataque;
+	}
+
+	@Override
+	public void recuperarVida(double vidaRecuperada) {
+		if (this.vidaActual + vidaRecuperada <= vidaMaxima)
+			this.vidaActual += vidaRecuperada;
+		else {
+			this.vidaActual = vidaMaxima;
+		}
 	}
 
 }

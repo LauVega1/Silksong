@@ -11,13 +11,13 @@ Este proyecto implementa mecánicas de juego flexibles y extensibles mediante tr
 ### 📁 Estructura del Proyecto
 ```
 src/
-├── app/App.java                 # Punto de entrada principal
-├── entidades/                   # Entidades del juego
+├── app/App.java                # Punto de entrada principal
+├── entidades/                  # Entidades del juego
 │   ├── Hornet.java             # Protagonista
 │   ├── Enemigo.java            # Clase base de enemigos
 │   ├── Entidad.java            # Interfaz común
 │   └── TipoEstado.java         # Estados del juego
-├── parte1/                     # Patrón Strategy
+├── strategy/                   # Patrón Strategy
 │   ├── EstrategiaAtaque.java   # Interfaz de estrategias
 │   ├── AtaquePedernal.java     # Ataque de fuego (x2 daño)
 │   ├── AtaqueAjoVampiro.java   # Robo de vida
@@ -25,7 +25,7 @@ src/
 │   ├── AtaqueCortante.java     # Daño normal + sangrado
 │   ├── AtaquePerforante.java   # Daño perforante
 │   └── AtaqueContundente.java  # Daño contundente + aturdimiento
-├── parte2/                     # Patrón Factory Method
+├── factoryMethod/              # Patrón Factory Method
 │   ├── FactoryEnemigos.java    # Interfaz de fábricas
 │   ├── FactoryCloacas.java     # Fábrica del bioma Cloaca
 │   ├── TipoEnemigo.java        # Tipos de enemigos
@@ -33,7 +33,7 @@ src/
 │   ├── Aereo.java              # Enemigo aéreo
 │   ├── Tanque.java             # Enemigo tanque
 │   └── Boss.java               # Enemigo jefe
-└── parte3/                     # Patrón Decorator
+└── decorator/                  # Patrón Decorator
     ├── EntidadItemDecorator.java # Decorador base
     ├── BrazaleteConPuas.java   # Duplica daño dado/recibido
     └── DadosMagnetita.java     # 1/7 probabilidad de esquivar
@@ -90,7 +90,7 @@ src/
 ### Compilación y Ejecución
 ```bash
 # Compilar
-javac -d bin src/app/App.java src/entidades/*.java src/parte1/*.java src/parte2/*.java src/parte3/*.java
+javac -d bin src/app/App.java src/entidades/*.java src/strategy/*.java src/factoryMethod/*.java src/decorator/*.java
 
 # Ejecutar
 java -cp bin app.App
